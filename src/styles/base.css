@@ -17,3 +17,6 @@ button{font:inherit;cursor:pointer;border-radius:12px}
 .prog i{display:block;height:100%;background:var(--acc);border-radius:3px;transition:width .3s}
 .hint,small{color:#6b6f78}
 .yes{color:var(--good)}.no{color:var(--bad)}
+.in{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt)}
+.in:focus{border-color:var(--acc);outline:0}
+.in.good{border-color:var(--good);background:#E8F3EC}.in.bad{border-color:var(--bad);background:#F8E9E6}

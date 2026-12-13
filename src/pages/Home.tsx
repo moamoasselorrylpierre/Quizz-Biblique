@@ -1,2 +1,2 @@
 import Svg from '../components/svg'
-export default ({onPlay}:{onPlay:()=>void})=><main class="wrap center"><Svg k="cross"/><h1>Quiz Biblique</h1><p>Testez vos connaissances de la Bible et de l’Église.</p><button class="cta" onClick={onPlay}>Jouer — QCM (20)</button></main>
+export default ({onPlay}:{onPlay:(m:'qcm'|'qro')=>void})=><main class="wrap center"><Svg k="cross"/><h1>Quiz Biblique</h1><p>Testez vos connaissances de la Bible et de l’Église.</p><button class="cta" onClick={()=>onPlay('qcm')}>QCM (20)</button><button class="cta" onClick={()=>onPlay('qro')}>Réponse ouverte (20)</button></main>
