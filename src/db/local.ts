@@ -17,4 +17,4 @@ export async function record(questionId:string,sessionId:string,correct:boolean)
  await db.attempts.add({questionId,sessionId,correct,at})
  await db.qstats.put({questionId,seen:(o?.seen||0)+1,wrong:(o?.wrong||0)+(correct?0:1),at,ok:correct})
 }
-export const finish=(id:string,score:number,total:number,mode='qcm')=>db.sessions.put({id,mode,playedAt:Date.now(),score,total,perfect:score==total,synced:0})
+export const finish=(id:string,score:number,total:number,mode='qcm')=>db.sessions.put({id,mode,playedAt:Date.now(),score,total,perfect:score==total&&!mode.includes(':'),synced:0})

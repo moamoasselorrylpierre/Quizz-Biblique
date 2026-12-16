@@ -20,3 +20,6 @@ button{font:inherit;cursor:pointer;border-radius:12px}
 .in{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt)}
 .in:focus{border-color:var(--acc);outline:0}
 .in.good{border-color:var(--good);background:#E8F3EC}.in.bad{border-color:var(--bad);background:#F8E9E6}
+.seg{display:flex;gap:6px;width:100%}
+.seg button{flex:1;padding:8px 4px;border:2px solid var(--line);background:var(--card);color:var(--main);font-size:15px}
+.seg button.on{border-color:var(--acc);background:var(--acc);color:#fff}
