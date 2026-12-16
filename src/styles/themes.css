@@ -1,1 +1,3 @@
-:root{--bg:#FAF8F5;--main:#1A2340;--acc:#C89D54;--txt:#22252A;--card:#fff;--good:#2E7D4F;--bad:#B3402F;--line:#E6DFD2}
+:root{--bg:#FAF8F5;--main:#1A2340;--acc:#C89D54;--txt:#22252A;--card:#fff;--good:#2E7D4F;--bad:#B3402F;--line:#E6DFD2;--on:#fff}
+[data-theme=olive]{--bg:#F4F6F0;--main:#4A5D4E;--acc:#B87D4B;--line:#DCE2D4}
+[data-theme=royal]{--bg:#FDFBF7;--main:#4A1C40;--acc:#D4AF37;--line:#EADFD0;--on:#4A1C40}

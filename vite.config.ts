@@ -1,11 +1,9 @@
+import {defineConfig} from 'vite'
 import preact from '@preact/preset-vite'
-import { defineConfig } from 'vite'
-
-// https://vite.dev/config/
-export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
-  plugins: [preact()],
-})
+import {VitePWA} from 'vite-plugin-pwa'
+export default defineConfig({plugins:[preact(),VitePWA({
+ registerType:'autoUpdate',
+ workbox:{globPatterns:['**/*.{js,css,html,svg,png,ico}']},
+ manifest:{name:'Quiz Biblique',short_name:'Quiz Biblique',lang:'fr',start_url:'/',display:'standalone',background_color:'#FAF8F5',theme_color:'#1A2340',
+  icons:[{src:'pwa-64x64.png',sizes:'64x64',type:'image/png'},{src:'pwa-192x192.png',sizes:'192x192',type:'image/png'},{src:'pwa-512x512.png',sizes:'512x512',type:'image/png'},{src:'maskable-icon-512x512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}
+})]})
