@@ -17,4 +17,19 @@ export async function record(questionId:string,sessionId:string,correct:boolean)
  await db.attempts.add({questionId,sessionId,correct,at})
  await db.qstats.put({questionId,seen:(o?.seen||0)+1,wrong:(o?.wrong||0)+(correct?0:1),at,ok:correct})
 }
-export const finish=(id:string,score:number,total:number,mode='qcm')=>db.sessions.put({id,mode,playedAt:Date.now(),score,total,perfect:score==total&&!mode.includes(':'),synced:0})
+const BASE=['qcm','qro','scramble','random']
+export async function finish(id:string,score:number,total:number,mode='qcm'){
+ const perfect=total>0&&score==total&&BASE.includes(mode)
+ const first=perfect&&!(await db.sessions.filter(s=>s.perfect&&s.mode==mode).count())
+ await db.sessions.put({id,mode,playedAt:Date.now(),score,total,perfect,bonus:first?5:0,synced:0})
+ return first
+}
+export async function pickRev(fail:boolean,n=20){
+ const ids=new Set((await db.qstats.toArray()).filter(s=>!fail||!s.ok).map(s=>s.questionId))
+ return pick(n,'qcm',q=>ids.has(q.id))
+}
+export async function revCounts(){
+ const [k,st]=await Promise.all([db.questions.where('type').equals('qcm').primaryKeys(),db.qstats.toArray()])
+ const ids=new Set<any>(k),s=st.filter(x=>ids.has(x.questionId))
+ return[s.filter(x=>!x.ok).length,s.length]
+}
